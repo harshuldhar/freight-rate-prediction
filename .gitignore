@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+reports/*.log
+.pytest_cache/
+
+# Spotter-provided assessment inputs (not redistributed) - place them in data/ to run
+data/train_test.csv
+data/validation.csv
+data/validation_predictions_template.csv
+docs/
+reports/.evidence_cache.pkl
+catboost_info/

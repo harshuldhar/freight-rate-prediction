@@ -1,0 +1,245 @@
+{
+  "ablation": [
+    {
+      "Variant": "Reference: final design, 1 LightGBM seed",
+      "MAPE %": 1.42936605934862,
+      "\u0394 vs ref (pt)": 0.0,
+      "Mean |bias| %": 0.6523455303073559,
+      "Folds worse than ref": "\u2014"
+    },
+    {
+      "Variant": "Single pooled quarter-end ramp (not per equipment)",
+      "MAPE %": 1.5052778284883281,
+      "\u0394 vs ref (pt)": 0.07591176913970821,
+      "Mean |bias| %": 0.6555745204369116,
+      "Folds worse than ref": "3/3"
+    },
+    {
+      "Variant": "No calendar term",
+      "MAPE %": 3.1185367986615042,
+      "\u0394 vs ref (pt)": 1.6891707393128843,
+      "Mean |bias| %": 2.6845129359094186,
+      "Folds worse than ref": "3/3"
+    },
+    {
+      "Variant": "Daily market index given to the trees",
+      "MAPE %": 1.5795078236849083,
+      "\u0394 vs ref (pt)": 0.15014176433628834,
+      "Mean |bias| %": 0.6257897955309177,
+      "Folds worse than ref": "3/3"
+    },
+    {
+      "Variant": "+ day-of-week and 7/28-day smoothed market index",
+      "MAPE %": 1.6788126738754758,
+      "\u0394 vs ref (pt)": 0.2494466145268559,
+      "Mean |bias| %": 1.1408807436145214,
+      "Folds worse than ref": "2/3"
+    },
+    {
+      "Variant": "Keep corrupted labels (no outlier filter)",
+      "MAPE %": 2.9871986625893467,
+      "\u0394 vs ref (pt)": 1.5578326032407268,
+      "Mean |bias| %": 1.0399013600807379,
+      "Folds worse than ref": "3/3"
+    },
+    {
+      "Variant": "GBM 15 leaves, 2500 trees",
+      "MAPE %": 1.4311651252833677,
+      "\u0394 vs ref (pt)": 0.0017990659347477678,
+      "Mean |bias| %": 0.6501927300370247,
+      "Folds worse than ref": "1/3"
+    },
+    {
+      "Variant": "GBM 63 leaves, 1000 trees",
+      "MAPE %": 1.4302049671268249,
+      "\u0394 vs ref (pt)": 0.0008389077782049448,
+      "Mean |bias| %": 0.6436514374028257,
+      "Folds worse than ref": "2/3"
+    },
+    {
+      "Variant": "GBM Huber loss",
+      "MAPE %": 1.4377527248106283,
+      "\u0394 vs ref (pt)": 0.008386665462008391,
+      "Mean |bias| %": 0.6584227289273215,
+      "Folds worse than ref": "3/3"
+    },
+    {
+      "Variant": "+ CatBoost blend (50/50 in log space)",
+      "MAPE %": 1.4150055080875348,
+      "\u0394 vs ref (pt)": -0.014360551261085153,
+      "Mean |bias| %": 0.6537181844066228,
+      "Folds worse than ref": "0/3"
+    }
+  ],
+  "ablation_per_fold": {
+    "Reference: final design, 1 LightGBM seed": {
+      "Q2 (May-Jun)": 1.4315,
+      "Q3 (Aug-Sep)": 1.3992,
+      "Q4 (Oct)": 1.4575
+    },
+    "Single pooled quarter-end ramp (not per equipment)": {
+      "Q2 (May-Jun)": 1.5183,
+      "Q3 (Aug-Sep)": 1.5104,
+      "Q4 (Oct)": 1.487
+    },
+    "No calendar term": {
+      "Q2 (May-Jun)": 2.3084,
+      "Q3 (Aug-Sep)": 4.1068,
+      "Q4 (Oct)": 2.9404
+    },
+    "Daily market index given to the trees": {
+      "Q2 (May-Jun)": 1.6702,
+      "Q3 (Aug-Sep)": 1.5522,
+      "Q4 (Oct)": 1.5162
+    },
+    "+ day-of-week and 7/28-day smoothed market index": {
+      "Q2 (May-Jun)": 1.8249,
+      "Q3 (Aug-Sep)": 1.775,
+      "Q4 (Oct)": 1.4365
+    },
+    "Keep corrupted labels (no outlier filter)": {
+      "Q2 (May-Jun)": 3.3079,
+      "Q3 (Aug-Sep)": 2.9251,
+      "Q4 (Oct)": 2.7286
+    },
+    "GBM 15 leaves, 2500 trees": {
+      "Q2 (May-Jun)": 1.4304,
+      "Q3 (Aug-Sep)": 1.3969,
+      "Q4 (Oct)": 1.4661
+    },
+    "GBM 63 leaves, 1000 trees": {
+      "Q2 (May-Jun)": 1.4378,
+      "Q3 (Aug-Sep)": 1.4013,
+      "Q4 (Oct)": 1.4515
+    },
+    "GBM Huber loss": {
+      "Q2 (May-Jun)": 1.4414,
+      "Q3 (Aug-Sep)": 1.402,
+      "Q4 (Oct)": 1.4699
+    },
+    "+ CatBoost blend (50/50 in log space)": {
+      "Q2 (May-Jun)": 1.4126,
+      "Q3 (Aug-Sep)": 1.3848,
+      "Q4 (Oct)": 1.4476
+    }
+  },
+  "naive": {
+    "Naive GBM, random 80/20 split": {
+      "MAE": 82.53994122570747,
+      "RMSE": 133.64731514076618,
+      "MAPE": 3.5873166260109826,
+      "MdAPE": 2.6196814081473097,
+      "bias%": -0.023145297856691505,
+      "logSD%": 5.072400368967507
+    },
+    "Naive GBM, out-of-time Q2 (May-Jun)": {
+      "MAE": 124.85859163210891,
+      "RMSE": 185.20258120390065,
+      "MAPE": 5.697249476735133,
+      "MdAPE": 4.162679948768103,
+      "bias%": -2.3098145609347585,
+      "logSD%": 7.455794645264343
+    },
+    "Naive GBM, out-of-time Q3 (Aug-Sep)": {
+      "MAE": 119.74474991806589,
+      "RMSE": 186.01376887720372,
+      "MAPE": 5.150777002170956,
+      "MdAPE": 3.9902980015322846,
+      "bias%": -1.347110838194543,
+      "logSD%": 6.7492645086117395
+    },
+    "Naive GBM, out-of-time Q4 (Oct)": {
+      "MAE": 144.9295436699365,
+      "RMSE": 213.40716542179968,
+      "MAPE": 6.44960379156043,
+      "MdAPE": 5.137504679562372,
+      "bias%": 4.4263590350533395,
+      "logSD%": 6.416917370776004
+    }
+  },
+  "unseen_city": {
+    "unseen-city loads": {
+      "MAE": 38.42136966154514,
+      "RMSE": 52.836511833507686,
+      "MAPE": 1.6278330435456174,
+      "MdAPE": 1.3889111984096127,
+      "bias%": 0.5283754297002119,
+      "logSD%": 1.9576721669347132
+    },
+    "seen-city loads": {
+      "MAE": 32.60119938610254,
+      "RMSE": 47.9448794815056,
+      "MAPE": 1.3925474755240679,
+      "MdAPE": 1.169358120117972,
+      "bias%": 0.5479187375499128,
+      "logSD%": 1.6546249666178878
+    },
+    "n_unseen": 1756,
+    "held_out": [
+      "Albuquerque",
+      "Amarillo",
+      "Austin",
+      "Dallas",
+      "Detroit",
+      "Kansas City",
+      "Lubbock",
+      "Providence"
+    ]
+  },
+  "insample_sd_ref_vs_dow_smooth": [
+    0.01295000578762179,
+    0.012816782217554008
+  ],
+  "ramps": {
+    "Dry Van": 0.02199402063699644,
+    "Reefer": 0.05332354512495098,
+    "Flatbed": 0.07939689296649487
+  },
+  "facts": {
+    "n_train": 48000,
+    "n_valid": 12000,
+    "train_dates": [
+      "2025-01-01",
+      "2025-10-31"
+    ],
+    "valid_dates": [
+      "2025-11-01",
+      "2025-12-31"
+    ],
+    "n_cities_train": 64,
+    "n_lanes": 4014,
+    "new_cities": [
+      "Allentown",
+      "Charlotte",
+      "Chicago",
+      "Jackson",
+      "Knoxville",
+      "Laredo",
+      "Norfolk",
+      "San Diego"
+    ],
+    "new_city_rows": 1447,
+    "neg_w": [
+      292,
+      145
+    ],
+    "na_w": [
+      300,
+      165
+    ],
+    "na_mi": [
+      374,
+      249
+    ],
+    "w_median": 31496.0,
+    "lat_min_train": 28.35765,
+    "lat_min_valid": 25.5,
+    "lane_hist": [
+      757.93,
+      934.37,
+      21
+    ],
+    "mi_per_day": 154.5,
+    "n_outliers": 677
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "n_train": 48000,
+  "n_outliers_removed": 677,
+  "coefficients": {
+    "intercept": 0.72915,
+    "trend": 0.006,
+    "qend": 9e-05,
+    "qend_ramp": 0.02199,
+    "q1": -0.00112,
+    "q2": 0.00184,
+    "q3": -0.00377,
+    "q4": 0.00305,
+    "qend_ramp_Flatbed": 0.0574,
+    "qend_ramp_Reefer": 0.03133,
+    "log_day_mi": 0.14774,
+    "mi_dev": 0.12168,
+    "mi_na": 0.00023
+  },
+  "december": [
+    {
+      "date": "2025-12-01",
+      "predicted_rate": 830.97
+    },
+    {
+      "date": "2025-12-02",
+      "predicted_rate": 843.03
+    },
+    {
+      "date": "2025-12-03",
+      "predicted_rate": 854.26
+    },
+    {
+      "date": "2025-12-04",
+      "predicted_rate": 858.81
+    },
+    {
+      "date": "2025-12-05",
+      "predicted_rate": 853.42
+    },
+    {
+      "date": "2025-12-06",
+      "predicted_rate": 842.65
+    },
+    {
+      "date": "2025-12-07",
+      "predicted_rate": 834.99
+    },
+    {
+      "date": "2025-12-08",
+      "predicted_rate": 837.18
+    },
+    {
+      "date": "2025-12-09",
+      "predicted_rate": 848.91
+    },
+    {
+      "date": "2025-12-10",
+      "predicted_rate": 860.47
+    },
+    {
+      "date": "2025-12-11",
+      "predicted_rate": 864.84
+    },
+    {
+      "date": "2025-12-12",
+      "predicted_rate": 859.84
+    },
+    {
+      "date": "2025-12-13",
+      "predicted_rate": 849.22
+    },
+    {
+      "date": "2025-12-14",
+      "predicted_rate": 841.6
+    },
+    {
+      "date": "2025-12-15",
+      "predicted_rate": 843.81
+    },
+    {
+      "date": "2025-12-16",
+      "predicted_rate": 855.42
+    },
+    {
+      "date": "2025-12-17",
+      "predicted_rate": 866.52
+    },
+    {
+      "date": "2025-12-18",
+      "predicted_rate": 871.35
+    },
+    {
+      "date": "2025-12-19",
+      "predicted_rate": 866.41
+    },
+    {
+      "date": "2025-12-20",
+      "predicted_rate": 855.52
+    },
+    {
+      "date": "2025-12-21",
+      "predicted_rate": 847.99
+    },
+    {
+      "date": "2025-12-22",
+      "predicted_rate": 851.11
+    },
+    {
+      "date": "2025-12-23",
+      "predicted_rate": 861.88
+    },
+    {
+      "date": "2025-12-24",
+      "predicted_rate": 873.81
+    },
+    {
+      "date": "2025-12-25",
+      "predicted_rate": 878.38
+    },
+    {
+      "date": "2025-12-26",
+      "predicted_rate": 873.19
+    },
+    {
+      "date": "2025-12-27",
+      "predicted_rate": 862.91
+    },
+    {
+      "date": "2025-12-28",
+      "predicted_rate": 855.61
+    },
+    {
+      "date": "2025-12-29",
+      "predicted_rate": 858.1
+    },
+    {
+      "date": "2025-12-30",
+      "predicted_rate": 869.39
+    },
+    {
+      "date": "2025-12-31",
+      "predicted_rate": 881.14
+    }
+  ],
+  "runtime_s": 371.8
+}

@@ -1,0 +1,14 @@
+# Pinned to the versions the results were produced with (Python 3.13).
+# scorer (score.py)
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==2.3.3
+# solution
+scikit-learn==1.10.0
+lightgbm==4.7.0
+catboost==1.2.10
+# report
+python-docx==1.2.0
+docx2pdf==0.1.8 ; sys_platform == "win32" or sys_platform == "darwin"
+# tests
+pytest==9.2.0
