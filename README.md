@@ -18,7 +18,7 @@ A naive LightGBM on all raw columns looks good on a random split and does much w
 ## Run
 
 Requires Python 3.13 (the pinned versions in `requirements.txt` are the ones the results were produced with).
-The assessment data is not redistributed: copy the provided CSVs into `data/` first (see [`data/README.md`](data/README.md)).
+The assessment data is included in [`data/`](data/README.md), so a fresh clone runs as is.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
