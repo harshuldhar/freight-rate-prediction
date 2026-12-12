@@ -514,16 +514,6 @@ def build_docx(ev):
          f"loads in 2025 (${lo:.0f}–${hi:.0f}).")
     figure(ROOT / "scorer_results" / "candidate_december.png", "Figure 5. Output of the provided score.py.")
 
-    h("6. Limitations and next steps")
-    bullet(" The December ramp is learnt from three quarter-ends. A holiday-season effect that never appears in "
-           "Jan–Oct cannot be learnt; production would use multi-year history.", "Seasonality:")
-    bullet(" Predictions are conditional medians, which is optimal for MAE and MAPE. If scoring were RMSE on raw "
-           "labels, a slight upward rescale could help marginally; it was not applied.", "Loss:")
-    bullet(" The level of the time effect is the main remaining error. October fixes Q4's level for Nov–Dec.",
-           "Residual risk:")
-    bullet(" Track quote_signal's relation to price each month. If it becomes reliable again, re-test it as a "
-           "feature on out-of-time folds before using it.", "Monitoring:")
-
     out = REPORTS / "Freight_Rate_Report.docx"
     doc.save(out)
     return out
