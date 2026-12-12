@@ -272,7 +272,7 @@ def run_ablations(train):
         worse = int((c.MAPE > ref_mape + 1e-9).sum())
         rows.append({"Variant": name, "MAPE %": c.MAPE.mean(), "Δ vs ref (pt)": c.MAPE.mean() - ref_mape.mean(),
                      "Mean |bias| %": c["bias%"].abs().mean(),
-                     "Folds worse than ref": "—" if not rows else f"{worse}/3"})
+                     "Folds worse than ref": "n/a" if not rows else f"{worse}/3"})
     return pd.DataFrame(rows), per_fold
 
 
@@ -287,7 +287,7 @@ def fig_backtest(comp: dict):
     ax.set_yticks(y, t.index, fontsize=8.5)
     ax.grid(axis="x", color=GRID)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("MAPE on clean labels (%) — lower is better")
+    ax.set_xlabel("MAPE on clean labels (%), lower is better")
     ax.set_title("A random split flatters; out-of-time is what the Nov–Dec scoring window looks like")
     fig.tight_layout()
     fig.savefig(FIG / "validation_comparison.png", bbox_inches="tight")
@@ -370,7 +370,7 @@ def build_docx(ev):
     ramps = ev["ramps"]
     qd = ev["quote_regimes"]
 
-    title = doc.add_heading("Freight Rate Prediction — Validation & Modelling Report", 0)
+    title = doc.add_heading("Freight Rate Prediction: Validation & Modelling Report", 0)
     for r in title.runs:
         r.font.size = Pt(20)
     para("Machine Learning Engineer assessment · Spotter · prediction window Nov–Dec 2025", italic=True)
