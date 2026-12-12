@@ -19,6 +19,8 @@ beyond that check.
 """
 from __future__ import annotations
 
+import time
+
 import numpy as np
 import pandas as pd
 
@@ -44,14 +46,17 @@ def metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     }
 
 
-def backtest(make_model, df: pd.DataFrame, clean_mask=None, folds=FOLDS) -> pd.DataFrame:
+def backtest(make_model, df: pd.DataFrame, clean_mask=None, folds=FOLDS, verbose=False) -> pd.DataFrame:
     """make_model() -> unfitted model with fit(df)/predict(df). Returns metrics per fold.
 
     clean_mask is accepted for backward compatibility and ignored: the clean subset is
     decided per fold from the fold's own (past-only) model, see the module docstring.
     """
     rows = []
-    for name, (start, end) in folds.items():
+    for i, (name, (start, end)) in enumerate(folds.items(), start=1):
+        t0 = time.time()
+        if verbose:
+            print(f"      fold {i}/{len(folds)} {name}: training ...", flush=True)
         tr = df["date"] < start
         te = (df["date"] >= start) & (df["date"] < end)
         model = make_model().fit(df.loc[tr])
@@ -61,4 +66,7 @@ def backtest(make_model, df: pd.DataFrame, clean_mask=None, folds=FOLDS) -> pd.D
         rows.append({"fold": name, "subset": "all", "n": len(y), **metrics(y, pred)})
         rows.append({"fold": name, "subset": "clean labels", "n": int(clean.sum()),
                      **metrics(y[clean], pred[clean])})
+        if verbose:
+            print(f"      fold {i}/{len(folds)} {name}: clean MAPE {rows[-1]['MAPE']:.2f}% "
+                  f"({time.time() - t0:.0f}s)", flush=True)
     return pd.DataFrame(rows)

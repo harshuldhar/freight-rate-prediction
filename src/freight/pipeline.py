@@ -16,7 +16,7 @@ import pandas as pd
 
 from . import data, features
 from .evaluate import backtest
-from .model import HybridModel, flag_label_outliers
+from .model import HybridModel
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -50,20 +50,24 @@ def run(skip_backtest: bool = False) -> None:
     REPORTS.mkdir(exist_ok=True)
     ARTIFACTS.mkdir(exist_ok=True)
     train, valid, day_mi, coords = prepare()
-    print(f"train {train.shape}, validation {valid.shape}")
+    print(f"train {train.shape}, validation {valid.shape}", flush=True)
 
     if not skip_backtest:
-        clean_mask = ~flag_label_outliers(train)
-        bt = backtest(lambda: HybridModel(), train, clean_mask)
+        print("[1/3] out-of-time backtest: 3 folds, each fits the full model (~5 min) ...", flush=True)
+        bt = backtest(lambda: HybridModel(), train, verbose=True)
         bt.to_csv(REPORTS / "backtest_metrics.csv", index=False)
-        print(bt.round(3).to_string(index=False))
+        print(bt.round(3).to_string(index=False), flush=True)
 
+    print("[2/3] fitting the final model on all of Jan-Oct (~1.5 min) ...", flush=True)
+    t_fit = time.time()
     model = HybridModel(seeds=FINAL_SEEDS).fit(train)
+    print(f"      done in {time.time() - t_fit:.0f}s", flush=True)
     print(f"label outliers removed: {int(model.outliers_.sum())} ({model.outliers_.mean():.2%})")
     print("time/market coefficients:", model.time_.coef_.round(4).to_dict())
     with open(ARTIFACTS / "model.pkl", "wb") as fh:
         pickle.dump(model, fh)
 
+    print("[3/3] writing predictions ...", flush=True)
     # validation predictions, in template order
     template = pd.read_csv(data.TEMPLATE_PATH)
     pred = pd.Series(model.predict(valid), index=valid["load_id"])
